@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fasset OWN Network — Product Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --bg-white: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f9fbff;
+    --bg-panel: #f0f4ff;
+    --bg-header: #1a2540;
+    --border: #e2e8f0;
+    --border-hover: #c7d4e8;
+    --border-active: #2563eb;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --accent-mid: #bfdbfe;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --text-white: #ffffff;
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    --glow: 0 0 0 3px rgba(37,99,235,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* TOP NAV BAR */
+  .topbar {
+    background: var(--bg-header);
+    padding: 0 24px;
+    margin-bottom: 0;
+  }
+
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -.02em;
+  }
+
+  .topbar-brand .brand-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .topbar-brand span { color: #93c5fd; }
+
+  .topbar-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-family: var(--font-body);
+  }
+
+  /* HEADER HERO */
+  .hero {
+    background: var(--bg-header);
+    padding: 44px 24px 48px;
+    margin-bottom: 36px;
+  }
+
+  .hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    background: rgba(147,197,253,0.12);
+    border: 1px solid rgba(147,197,253,0.25);
+    border-radius: 100px;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 span { color: #60a5fa; }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    max-width: 540px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  /* PRODUCT CARDS */
+  .products-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 700px) {
+    .products-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .prod-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 14px 18px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .18s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .prod-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .prod-card.selected {
+    border-color: var(--border-active);
+    background: var(--accent-light);
+    box-shadow: var(--glow), var(--shadow-md);
+  }
+
+  .prod-card .pi {
+    font-size: 26px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    transition: color .18s;
+  }
+
+  .prod-card:hover .pi { color: var(--accent); }
+  .prod-card.selected .pi { color: var(--accent); }
+
+  .prod-card .pn {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+
+  .prod-card.selected .pn { color: var(--accent); }
+
+  .prod-card .pt {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .prod-card.selected .pt { color: #3b82f6; }
+
+  /* DETAIL PANEL */
+  .detail-panel {
+    background: var(--bg-white);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 32px;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .detail-panel .di {
+    font-size: 28px;
+    color: var(--accent);
+    flex-shrink: 0;
+    display: none;
+  }
+
+  .detail-panel.active .di { display: block; }
+
+  .detail-panel h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    letter-spacing: -.01em;
+  }
+
+  .detail-panel p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  /* SERVICE GROUPS */
+  #content-area { display: none; }
+
+  .hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--accent-light);
+    border: 1px solid var(--accent-mid);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-weight: 500;
+  }
+
+  .hint i { color: var(--accent); font-size: 16px; }
+
+  .svc-group { margin-bottom: 32px; }
+
+  .svc-group-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .svc-group-title i {
+    font-size: 16px;
+    color: var(--accent);
+    background: var(--accent-light);
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+
+  .svc-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    position: relative;
+    transition: all .18s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .svc-card.dim {
+    opacity: .25;
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .svc-card.on {
+    cursor: pointer;
+    border-color: var(--accent-mid);
+  }
+
+  .svc-card.on:hover {
+    border-color: var(--border-active);
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: var(--glow), var(--shadow-md);
+  }
+
+  .svc-card .si {
+    font-size: 22px;
+    color: var(--text-muted);
+    transition: color .18s;
+  }
+
+  .svc-card.on .si { color: var(--accent); }
+
+  .svc-card .sn {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .svc-card .sc {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.3;
+    font-weight: 400;
+  }
+
+  .expand-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 9px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: .04em;
+    opacity: 0;
+    transition: opacity .18s;
+  }
+
+  .svc-card.on:hover .expand-badge { opacity: 1; }
+
+  /* RAILS */
+  .rails-box {
+    background: var(--bg-white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .rails-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .rails-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rail-pill {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-weight: 500;
+  }
+
+  /* DRAWER */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.5);
+    z-index: 200;
+    backdrop-filter: blur(6px);
+    align-items: flex-end;
+  }
+
+  .drawer-backdrop.open { display: flex; }
+
+  .drawer {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 28px 32px 48px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp .22s ease;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.12);
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(32px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .drawer::-webkit-scrollbar { width: 5px; }
+  .drawer::-webkit-scrollbar-track { background: var(--bg); }
+  .drawer::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+
+  .drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .drawer-header-left { display: flex; align-items: center; gap: 14px; }
+
+  .drawer-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--accent-light);
+    border: 1.5px solid var(--accent-mid);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .drawer-header h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    letter-spacing: -.02em;
+  }
+
+  .drawer-header .drawer-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .drawer-close {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .15s;
+    flex-shrink: 0;
+  }
+
+  .drawer-close:hover { border-color: var(--border-hover); color: var(--text-primary); background: #fff; }
+
+  .drawer-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    padding: 16px 0;
+    border-bottom: 1.5px solid var(--border);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .ms-section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .ms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+  }
+
+  .ms-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+
+  .ms-card:hover { border-color: var(--accent-mid); box-shadow: var(--shadow-sm); }
+
+  .ms-card .ms-name {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .ms-card .ms-name i { font-size: 13px; color: var(--accent); }
+
+  .ms-card .ms-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+
+  .ms-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+
+  .ms-tag.core      { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+  .ms-tag.ops       { background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; }
+  .ms-tag.security  { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+  .ms-tag.compliance{ background: #faf5ff; color: #7c3aed; border: 1px solid #ddd6fe; }
+  .ms-tag.risk      { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+  .ms-tag.advanced  { background: #fefce8; color: #a16207; border: 1px solid #fef08a; }
+  .ms-tag.ml        { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .ms-tag.infra     { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+  .ms-tag.resilience{ background: #fdf4ff; color: #a21caf; border: 1px solid #f0abfc; }
+  .ms-tag.analytics { background: #fff8f1; color: #c2410c; border: 1px solid #fed7aa; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer .footer-brand {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  footer .footer-brand span { color: var(--accent); }
+
+  .footer-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .footer-tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg-white);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 13px;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <img src="https://cdn.prod.website-files.com/68e894b35ce686382f59f9b5/68e89584ce25cdeef08c7d2d_Fasset-Logo.svg" alt="Fasset" style="height:28px;filter:brightness(0) invert(1);">
+      <span style="color:rgba(255,255,255,0.35);font-weight:300;margin:0 4px">|</span>
+      <span style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.7);letter-spacing:.02em;">OWN Network</span>
+    </div>
+    <div class="topbar-tag">Product Explorer</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="badge"><i class="ti ti-topology-star"></i> OWN Network</div>
+    <div style="margin-bottom:18px;">
+      <img src="https://cdn.prod.website-files.com/68e894b35ce686382f59f9b5/68e89584ce25cdeef08c7d2d_Fasset-Logo.svg" alt="Fasset" style="height:40px;filter:brightness(0) invert(1);display:block;">
+    </div>
+    <h1><span>OWN</span> Network</h1>
+    <p>Open Wealth Network — select a product to explore the shared services and microservices it consumes</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="section-label">Choose a product</div>
+  <div class="products-row" id="prod-row">
+    <div class="prod-card" data-prod="all">
+      <div class="pi"><i class="ti ti-layout-grid"></i></div>
+      <div class="pn">All products</div>
+      <div class="pt">Full OWN Network</div>
+    </div>
+    <div class="prod-card" data-prod="prime">
+      <div class="pi"><i class="ti ti-building-bank"></i></div>
+      <div class="pn">Fasset Prime</div>
+      <div class="pt">OTC &amp; treasury</div>
+    </div>
+    <div class="prod-card" data-prod="bridge">
+      <div class="pi"><i class="ti ti-trending-up"></i></div>
+      <div class="pn">Fasset Bridge</div>
+      <div class="pt">Brokerage &amp; trading</div>
+    </div>
+    <div class="prod-card" data-prod="infinity">
+      <div class="pi"><i class="ti ti-coin"></i></div>
+      <div class="pn">Fasset Infinity</div>
+      <div class="pt">Tokenization &amp; payments</div>
+    </div>
+    <div class="prod-card" data-prod="pay">
+      <div class="pi"><i class="ti ti-credit-card"></i></div>
+      <div class="pn">Fasset Pay</div>
+      <div class="pt">Payments &amp; settlement</div>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail-panel">
+    <i class="ti di" id="detail-icon"></i>
+    <div>
+      <h3 id="det-title">Select a product above</h3>
+      <p id="det-desc">Click any product card to explore the OWN Network services it consumes.</p>
+    </div>
+  </div>
+
+  <div id="content-area">
+    <div class="hint"><i class="ti ti-hand-click"></i> Click any highlighted service card to drill into its microservices</div>
+
+    <!-- Identity & Access -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-shield"></i>Identity &amp; access</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="IAM"><i class="ti ti-shield-lock si"></i><span class="sn">IAM</span><span class="sc">Identity &amp; access mgmt</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="KYC"><i class="ti ti-user-check si"></i><span class="sn">KYC / KYB</span><span class="sc">Customer verification</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="MFA"><i class="ti ti-device-mobile si"></i><span class="sn">MFA service</span><span class="sc">Multi-factor auth</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="SessionMgmt"><i class="ti ti-key si"></i><span class="sn">Session mgmt</span><span class="sc">Token &amp; session control</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="RoleAccess"><i class="ti ti-lock-access si"></i><span class="sn">Role &amp; permissions</span><span class="sc">RBAC / ABAC</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <!-- Wallet & Ledger -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-wallet"></i>Wallet &amp; ledger</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="Wallet"><i class="ti ti-wallet si"></i><span class="sn">Wallet service</span><span class="sc">Multi-asset wallets</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Ledger"><i class="ti ti-book si"></i><span class="sn">Ledger service</span><span class="sc">Double-entry ledger</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="AssetRegistry"><i class="ti ti-database si"></i><span class="sn">Asset registry</span><span class="sc">Asset master data</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="BalanceMgmt"><i class="ti ti-scale si"></i><span class="sn">Balance mgmt</span><span class="sc">Real-time balances</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="TxHistory"><i class="ti ti-history si"></i><span class="sn">Tx history</span><span class="sc">Transaction records</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <!-- Payments & Settlement -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-credit-card"></i>Payments &amp; settlement</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="Payments"><i class="ti ti-credit-card si"></i><span class="sn">Payment service</span><span class="sc">Initiate &amp; route payments</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Settlement"><i class="ti ti-arrows-exchange si"></i><span class="sn">Settlement engine</span><span class="sc">Net &amp; gross settlement</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="PaymentRouter"><i class="ti ti-route si"></i><span class="sn">Payment router</span><span class="sc">Rail selection &amp; routing</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="ReconcileEngine"><i class="ti ti-refresh si"></i><span class="sn">Reconciliation</span><span class="sc">Auto-recon engine</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Disbursement"><i class="ti ti-send si"></i><span class="sn">Disbursement</span><span class="sc">Bulk payouts</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Collections"><i class="ti ti-inbox si"></i><span class="sn">Collections</span><span class="sc">Direct debit &amp; collection</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <!-- Banking & FX -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-building-bank"></i>Banking &amp; FX</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="Banking"><i class="ti ti-building-bank si"></i><span class="sn">Banking gateway</span><span class="sc">Bank API integration</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="FX"><i class="ti ti-currency-dollar si"></i><span class="sn">FX engine</span><span class="sc">FX rates &amp; conversion</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="FiatOnRamp"><i class="ti ti-arrow-bar-to-right si"></i><span class="sn">Fiat on-ramp</span><span class="sc">Cash → digital assets</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="FiatOffRamp"><i class="ti ti-arrow-bar-to-left si"></i><span class="sn">Fiat off-ramp</span><span class="sc">Digital assets → cash</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="VirtualAccounts"><i class="ti ti-folders si"></i><span class="sn">Virtual accounts</span><span class="sc">Client money accounts</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="SWIFT"><i class="ti ti-world si"></i><span class="sn">SWIFT / SEPA</span><span class="sc">Intl wire &amp; SEPA rails</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <!-- Blockchain & Custody -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-link"></i>Blockchain &amp; custody</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="Blockchain"><i class="ti ti-link si"></i><span class="sn">Blockchain gateway</span><span class="sc">Multi-chain abstraction</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Custody"><i class="ti ti-lock si"></i><span class="sn">Custody (MPC/TAP)</span><span class="sc">Secure key mgmt</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="SmartContract"><i class="ti ti-code si"></i><span class="sn">Smart contracts</span><span class="sc">Contract deployment</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="NodeMgmt"><i class="ti ti-server si"></i><span class="sn">Node mgmt</span><span class="sc">Blockchain node ops</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="GasMgmt"><i class="ti ti-gas-station si"></i><span class="sn">Gas mgmt</span><span class="sc">Transaction fee mgmt</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="WalletInfra"><i class="ti ti-topology-star si"></i><span class="sn">Wallet infra</span><span class="sc">HD wallet generation</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <!-- Brokerage & Tokenization -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-coin"></i>Brokerage &amp; tokenization</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="Brokerage"><i class="ti ti-trending-up si"></i><span class="sn">Brokerage engine</span><span class="sc">Order mgmt &amp; matching</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Tokenization"><i class="ti ti-coin si"></i><span class="sn">Tokenization engine</span><span class="sc">Asset tokenization</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="OrderBook"><i class="ti ti-list-numbers si"></i><span class="sn">Order book</span><span class="sc">Buy/sell order mgmt</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="PriceEngine"><i class="ti ti-chart-line si"></i><span class="sn">Price engine</span><span class="sc">Real-time pricing</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="AssetIssuance"><i class="ti ti-file-certificate si"></i><span class="sn">Asset issuance</span><span class="sc">Token lifecycle mgmt</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="LiquidityMgmt"><i class="ti ti-droplet si"></i><span class="sn">Liquidity mgmt</span><span class="sc">Pool &amp; depth mgmt</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <!-- Compliance & Risk -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-certificate"></i>Compliance &amp; risk</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="Compliance"><i class="ti ti-certificate si"></i><span class="sn">Compliance engine</span><span class="sc">Rule-based compliance</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Fraud"><i class="ti ti-bug si"></i><span class="sn">Fraud detection</span><span class="sc">AI fraud scoring</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="AML"><i class="ti ti-search si"></i><span class="sn">AML screening</span><span class="sc">Transaction monitoring</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Sanctions"><i class="ti ti-ban si"></i><span class="sn">Sanctions screening</span><span class="sc">OFAC / UN list checks</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="RiskEngine"><i class="ti ti-alert-triangle si"></i><span class="sn">Risk engine</span><span class="sc">Exposure &amp; limit mgmt</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="AuditTrail"><i class="ti ti-file-text si"></i><span class="sn">Audit trail</span><span class="sc">Immutable event log</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <!-- Reporting & Notifications -->
+    <div class="svc-group">
+      <div class="svc-group-title"><i class="ti ti-chart-bar"></i>Reporting &amp; notifications</div>
+      <div class="svc-grid">
+        <div class="svc-card" data-svc="Reporting"><i class="ti ti-chart-bar si"></i><span class="sn">Reporting &amp; analytics</span><span class="sc">Business intelligence</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Notifications"><i class="ti ti-bell si"></i><span class="sn">Notifications</span><span class="sc">Push / email / SMS</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="RegulatoryReporting"><i class="ti ti-report si"></i><span class="sn">Regulatory reporting</span><span class="sc">STR / CTR filing</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="DataPipeline"><i class="ti ti-database-export si"></i><span class="sn">Data pipeline</span><span class="sc">ETL &amp; streaming</span><span class="expand-badge">DETAILS</span></div>
+        <div class="svc-card" data-svc="Dashboard"><i class="ti ti-layout-dashboard si"></i><span class="sn">Dashboard service</span><span class="sc">Executive dashboards</span><span class="expand-badge">DETAILS</span></div>
+      </div>
+    </div>
+
+    <div class="rails-box">
+      <div class="rails-label">Underlying rails</div>
+      <div class="rails-pills">
+        <span class="rail-pill">Banking networks</span>
+        <span class="rail-pill">SWIFT</span>
+        <span class="rail-pill">SEPA</span>
+        <span class="rail-pill">Payment networks</span>
+        <span class="rail-pill">Visa / Mastercard</span>
+        <span class="rail-pill">Blockchain networks</span>
+        <span class="rail-pill">Ethereum</span>
+        <span class="rail-pill">Polygon</span>
+        <span class="rail-pill">BNB Chain</span>
+        <span class="rail-pill">Liquidity providers</span>
+        <span class="rail-pill">Custody partners</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Fasset <span>OWN Network</span></div>
+    <div class="footer-tags">
+      <span class="footer-tag">Multi-tenant</span>
+      <span class="footer-tag">API first</span>
+      <span class="footer-tag">Shared services</span>
+      <span class="footer-tag">Productized infrastructure</span>
+    </div>
+  </footer>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-backdrop" id="drawer-backdrop">
+  <div class="drawer">
+    <div class="drawer-header">
+      <div class="drawer-header-left">
+        <div class="drawer-icon"><i class="ti si" id="drawer-icon"></i></div>
+        <div>
+          <h3 id="drawer-title"></h3>
+          <div class="drawer-sub" id="drawer-sub"></div>
+        </div>
+      </div>
+      <button class="drawer-close" id="drawer-close"><i class="ti ti-x"></i> Close</button>
+    </div>
+    <p class="drawer-desc" id="drawer-desc"></p>
+    <div class="ms-section-label">Microservices</div>
+    <div class="ms-grid" id="ms-grid"></div>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  IAM:'ti-shield-lock', KYC:'ti-user-check', MFA:'ti-device-mobile', SessionMgmt:'ti-key', RoleAccess:'ti-lock-access',
+  Wallet:'ti-wallet', Ledger:'ti-book', AssetRegistry:'ti-database', BalanceMgmt:'ti-scale', TxHistory:'ti-history',
+  Payments:'ti-credit-card', Settlement:'ti-arrows-exchange', PaymentRouter:'ti-route', ReconcileEngine:'ti-refresh',
+  Disbursement:'ti-send', Collections:'ti-inbox', Banking:'ti-building-bank', FX:'ti-currency-dollar',
+  FiatOnRamp:'ti-arrow-bar-to-right', FiatOffRamp:'ti-arrow-bar-to-left', VirtualAccounts:'ti-folders', SWIFT:'ti-world',
+  Blockchain:'ti-link', Custody:'ti-lock', SmartContract:'ti-code', NodeMgmt:'ti-server', GasMgmt:'ti-gas-station',
+  WalletInfra:'ti-topology-star', Brokerage:'ti-trending-up', Tokenization:'ti-coin', OrderBook:'ti-list-numbers',
+  PriceEngine:'ti-chart-line', AssetIssuance:'ti-file-certificate', LiquidityMgmt:'ti-droplet',
+  Compliance:'ti-certificate', Fraud:'ti-bug', AML:'ti-search', Sanctions:'ti-ban', RiskEngine:'ti-alert-triangle',
+  AuditTrail:'ti-file-text', Reporting:'ti-chart-bar', Notifications:'ti-bell', RegulatoryReporting:'ti-report',
+  DataPipeline:'ti-database-export', Dashboard:'ti-layout-dashboard'
+};
+
+const SUBS = {
+  IAM:'Identity & Access Management', KYC:'Know Your Customer / Business', MFA:'Multi-Factor Authentication',
+  SessionMgmt:'Session & Token Management', RoleAccess:'Role-Based Access Control', Wallet:'Multi-Asset Wallet Service',
+  Ledger:'Double-Entry Accounting Ledger', AssetRegistry:'Asset Master Data Registry', BalanceMgmt:'Real-Time Balance Management',
+  TxHistory:'Transaction History Service', Payments:'Payment Initiation & Orchestration', Settlement:'Net & Gross Settlement Engine',
+  PaymentRouter:'Intelligent Payment Router', ReconcileEngine:'Automated Reconciliation Engine', Disbursement:'Bulk Disbursement Service',
+  Collections:'Direct Debit & Collections', Banking:'Banking Integration Gateway', FX:'Foreign Exchange Engine',
+  FiatOnRamp:'Fiat-to-Digital On-Ramp', FiatOffRamp:'Digital-to-Fiat Off-Ramp', VirtualAccounts:'Virtual Account Management',
+  SWIFT:'SWIFT & SEPA Messaging Gateway', Blockchain:'Multi-Chain Blockchain Gateway', Custody:'Institutional Custody Service',
+  SmartContract:'Smart Contract Service', NodeMgmt:'Blockchain Node Management', GasMgmt:'Gas Fee Management',
+  WalletInfra:'HD Wallet Infrastructure', Brokerage:'Brokerage & Order Management', Tokenization:'Asset Tokenization Engine',
+  OrderBook:'Central Limit Order Book', PriceEngine:'Real-Time Price Engine', AssetIssuance:'Token Issuance & Lifecycle',
+  LiquidityMgmt:'Liquidity Pool Management', Compliance:'Regulatory Compliance Engine', Fraud:'AI Fraud Detection',
+  AML:'Anti-Money Laundering Engine', Sanctions:'Sanctions Screening Service', RiskEngine:'Enterprise Risk Engine',
+  AuditTrail:'Immutable Audit Trail', Reporting:'Reporting & Analytics Platform', Notifications:'Multi-Channel Notifications',
+  RegulatoryReporting:'Regulatory Filing Service', DataPipeline:'Data Pipeline & ETL', Dashboard:'Executive Dashboard Service'
+};
+
+const MICROSERVICES = {
+  IAM:{desc:"Centralized identity and access management across all OWN Network products. Handles authentication, authorization, and user lifecycle.",ms:[{n:"Auth service",d:"OAuth2 / OIDC token issuance",t:"core"},{n:"User directory",d:"User profile & metadata store",t:"core"},{n:"Permission engine",d:"Policy evaluation & enforcement",t:"core"},{n:"API gateway auth",d:"JWT validation at edge",t:"core"},{n:"SSO service",d:"Single sign-on across products",t:"core"},{n:"Org management",d:"Multi-tenant org hierarchies",t:"core"}]},
+  KYC:{desc:"End-to-end customer due diligence for individuals and businesses across 25+ countries.",ms:[{n:"Document verification",d:"ID doc OCR & liveness check",t:"core"},{n:"Biometric service",d:"Face match & liveness",t:"core"},{n:"Data enrichment",d:"3rd party data augmentation",t:"core"},{n:"Risk scoring",d:"KYC risk tier assignment",t:"core"},{n:"Case management",d:"Manual review workflow",t:"ops"},{n:"Re-KYC scheduler",d:"Periodic review triggers",t:"ops"},{n:"PEP / Watchlist",d:"PEP & adverse media checks",t:"compliance"}]},
+  MFA:{desc:"Multi-factor authentication supporting TOTP, SMS OTP, push notification and hardware keys.",ms:[{n:"TOTP service",d:"Time-based OTP generation",t:"core"},{n:"SMS OTP",d:"One-time password via SMS",t:"core"},{n:"Push auth",d:"Mobile push approval",t:"core"},{n:"Hardware key",d:"FIDO2 / WebAuthn support",t:"advanced"}]},
+  SessionMgmt:{desc:"Manages user sessions, refresh token rotation, device trust and session revocation.",ms:[{n:"Token store",d:"JWT / refresh token cache",t:"core"},{n:"Device registry",d:"Trusted device management",t:"core"},{n:"Session revocation",d:"Force logout & blacklist",t:"core"},{n:"Activity tracker",d:"Last seen & session audit",t:"ops"}]},
+  RoleAccess:{desc:"Role-based and attribute-based access control for fine-grained permissions.",ms:[{n:"Role registry",d:"Role definition & hierarchy",t:"core"},{n:"Policy engine",d:"ABAC policy evaluation",t:"core"},{n:"Delegation service",d:"Delegated access grants",t:"core"}]},
+  Wallet:{desc:"Multi-asset, multi-chain wallet service supporting fiat, stablecoins, and digital assets.",ms:[{n:"Wallet factory",d:"HD wallet generation",t:"core"},{n:"Address manager",d:"Address derivation & mapping",t:"core"},{n:"Balance tracker",d:"Real-time balance aggregation",t:"core"},{n:"Wallet policy",d:"Spending rules & limits",t:"core"},{n:"Multi-sig service",d:"Threshold signature schemes",t:"security"},{n:"Wallet recovery",d:"Social & key recovery flows",t:"security"}]},
+  Ledger:{desc:"Double-entry accounting ledger providing real-time, multi-currency position tracking.",ms:[{n:"Journal service",d:"Double-entry journal entries",t:"core"},{n:"Account service",d:"Chart of accounts mgmt",t:"core"},{n:"Position service",d:"Real-time position tracking",t:"core"},{n:"Netting engine",d:"Intraday netting logic",t:"core"},{n:"Snapshot service",d:"EOD balance snapshots",t:"ops"},{n:"Recon service",d:"Internal recon checks",t:"ops"}]},
+  AssetRegistry:{desc:"Master registry for all supported assets including fiat, stablecoins and tokenized assets.",ms:[{n:"Asset catalog",d:"Asset metadata & config",t:"core"},{n:"Price feed",d:"Live price ingestion",t:"core"},{n:"Asset lifecycle",d:"Enable / disable / deprecate",t:"ops"}]},
+  BalanceMgmt:{desc:"Real-time balance management with reserve checking, hold management and overdraft controls.",ms:[{n:"Hold service",d:"Funds hold & release",t:"core"},{n:"Reserve checker",d:"Pre-transaction balance check",t:"core"},{n:"Overdraft engine",d:"Credit limit enforcement",t:"risk"}]},
+  TxHistory:{desc:"Immutable transaction history with full audit trail and export capabilities.",ms:[{n:"Event store",d:"Append-only event log",t:"core"},{n:"Search service",d:"Tx search & filtering",t:"core"},{n:"Export service",d:"CSV / PDF statement export",t:"ops"}]},
+  Payments:{desc:"Payment initiation, orchestration and status tracking across all payment rails.",ms:[{n:"Payment initiator",d:"Payment creation & validation",t:"core"},{n:"Payment orchestrator",d:"Multi-step payment flows",t:"core"},{n:"Status tracker",d:"Real-time payment status",t:"core"},{n:"Retry engine",d:"Failed payment retry logic",t:"resilience"},{n:"Fee calculator",d:"Dynamic fee computation",t:"core"},{n:"Payment scheduler",d:"Standing orders & future-dated",t:"core"}]},
+  Settlement:{desc:"Net and gross settlement engine supporting T+0 instant and deferred settlement cycles.",ms:[{n:"Net settlement",d:"Multilateral netting engine",t:"core"},{n:"Gross settlement",d:"RTGS instruction builder",t:"core"},{n:"Settlement clock",d:"Cycle management & cutoffs",t:"core"},{n:"Finality service",d:"Settlement finality tracker",t:"core"},{n:"Fails mgmt",d:"Failed settlement handling",t:"ops"}]},
+  PaymentRouter:{desc:"Intelligent payment routing selecting optimal rails based on cost, speed and availability.",ms:[{n:"Rail selector",d:"Cost & SLA-based routing",t:"core"},{n:"Fallback engine",d:"Alternate rail failover",t:"resilience"},{n:"Cost optimizer",d:"Least-cost routing logic",t:"core"}]},
+  ReconcileEngine:{desc:"Automated reconciliation between internal ledgers and external statements.",ms:[{n:"Statement ingestion",d:"Bank statement parsing",t:"core"},{n:"Match engine",d:"Transaction matching logic",t:"core"},{n:"Exception handler",d:"Break identification & workflow",t:"ops"},{n:"Auto-posting",d:"Automated journal posting",t:"core"}]},
+  Disbursement:{desc:"Bulk disbursement service for mass payouts, payroll and merchant settlements.",ms:[{n:"Batch processor",d:"Bulk file ingestion",t:"core"},{n:"Approval workflow",d:"Multi-level authorizations",t:"core"},{n:"Payout executor",d:"Individual payout dispatch",t:"core"},{n:"Status aggregator",d:"Batch completion reporting",t:"ops"}]},
+  Collections:{desc:"Direct debit, standing order and payment collection service.",ms:[{n:"Mandate mgmt",d:"Direct debit mandates",t:"core"},{n:"Collection scheduler",d:"Due date & retry logic",t:"core"},{n:"Return handler",d:"Unpaid / returned items",t:"ops"}]},
+  Banking:{desc:"Integration layer connecting to 20+ partner banks via APIs, SWIFT and proprietary channels.",ms:[{n:"Bank connector",d:"Per-bank API adapters",t:"core"},{n:"SWIFT gateway",d:"SWIFT MT/MX messaging",t:"core"},{n:"Account sync",d:"Bank account balance sync",t:"core"},{n:"Statement fetcher",d:"Automated statement pulls",t:"core"},{n:"Bank onboarding",d:"New bank integration mgmt",t:"ops"}]},
+  FX:{desc:"Real-time FX rate engine with spot, forward and conversion execution across 15 currencies.",ms:[{n:"Rate aggregator",d:"Multi-provider rate blending",t:"core"},{n:"Spread engine",d:"Dynamic spread calculation",t:"core"},{n:"Conversion engine",d:"FX conversion execution",t:"core"},{n:"Rate alerts",d:"Rate threshold notifications",t:"core"},{n:"Hedging service",d:"FX exposure hedging",t:"advanced"}]},
+  FiatOnRamp:{desc:"Fiat-to-digital asset on-ramp supporting bank transfer, cards and local payment methods.",ms:[{n:"Deposit handler",d:"Fiat deposit processing",t:"core"},{n:"Confirmation service",d:"Bank confirmation matching",t:"core"},{n:"Credit trigger",d:"Asset crediting on receipt",t:"core"}]},
+  FiatOffRamp:{desc:"Digital asset to fiat off-ramp with bank transfer and withdrawal management.",ms:[{n:"Withdrawal handler",d:"Withdrawal request processing",t:"core"},{n:"Asset debit",d:"Asset deduction on withdrawal",t:"core"},{n:"Payout instruction",d:"Bank transfer instruction",t:"core"}]},
+  VirtualAccounts:{desc:"Virtual account management for 60 client money accounts across 20 partner banks.",ms:[{n:"Account provisioning",d:"Virtual IBAN generation",t:"core"},{n:"Allocation engine",d:"Incoming payment allocation",t:"core"},{n:"Account reporting",d:"Per-account statements",t:"ops"}]},
+  SWIFT:{desc:"SWIFT and SEPA messaging gateway for international wire transfers and European payments.",ms:[{n:"MT/MX translator",d:"SWIFT message formatting",t:"core"},{n:"SEPA processor",d:"SCT / SDD processing",t:"core"},{n:"Correspondent mgmt",d:"Correspondent bank routing",t:"core"}]},
+  Blockchain:{desc:"Multi-chain abstraction layer supporting 15+ blockchain networks with unified APIs.",ms:[{n:"Chain adapters",d:"Per-chain protocol adapters",t:"core"},{n:"Tx broadcaster",d:"Signed tx broadcasting",t:"core"},{n:"Block monitor",d:"New block event streaming",t:"core"},{n:"Event indexer",d:"Smart contract event indexing",t:"core"},{n:"Mempool tracker",d:"Pending tx monitoring",t:"core"},{n:"Chain selector",d:"Optimal chain routing",t:"core"}]},
+  Custody:{desc:"Institutional-grade custody with MPC, TAP and air-gapped cold storage.",ms:[{n:"MPC key service",d:"Threshold key generation",t:"core"},{n:"Signing service",d:"Distributed tx signing",t:"core"},{n:"TAP service",d:"Travel Address Protocol",t:"compliance"},{n:"Cold storage mgmt",d:"Air-gapped vault operations",t:"security"},{n:"Key rotation",d:"Scheduled key rotation",t:"security"},{n:"Policy enforcer",d:"Signing policy checks",t:"security"}]},
+  SmartContract:{desc:"Smart contract deployment, interaction and monitoring service.",ms:[{n:"Contract deployer",d:"Deployment orchestration",t:"core"},{n:"ABI registry",d:"Contract ABI management",t:"core"},{n:"Contract monitor",d:"State change tracking",t:"core"}]},
+  NodeMgmt:{desc:"Blockchain node operations including provisioning, monitoring and failover.",ms:[{n:"Node provisioner",d:"Spin up / teardown nodes",t:"infra"},{n:"Health monitor",d:"Node uptime & sync status",t:"ops"},{n:"Failover service",d:"Automatic node failover",t:"resilience"}]},
+  GasMgmt:{desc:"Dynamic gas fee estimation and management across all supported chains.",ms:[{n:"Gas estimator",d:"Dynamic fee estimation",t:"core"},{n:"Gas wallet",d:"Dedicated gas reserve wallet",t:"core"},{n:"Top-up service",d:"Auto gas top-up triggers",t:"ops"}]},
+  WalletInfra:{desc:"HD wallet infrastructure for deterministic address generation and key management.",ms:[{n:"HD key derivation",d:"BIP32/44/84 derivation",t:"core"},{n:"Keystore",d:"Encrypted key storage",t:"security"},{n:"Seed backup",d:"Encrypted seed backup",t:"security"}]},
+  Brokerage:{desc:"Order management and execution engine for digital asset trading and OTC.",ms:[{n:"Order manager",d:"Order creation & lifecycle",t:"core"},{n:"Matching engine",d:"Price-time priority matching",t:"core"},{n:"Trade executor",d:"Trade confirmation & booking",t:"core"},{n:"Quote engine",d:"RFQ & indicative quotes",t:"core"},{n:"OTC desk",d:"Block trade workflow",t:"core"},{n:"Position mgmt",d:"Trader position tracking",t:"risk"}]},
+  Tokenization:{desc:"End-to-end tokenization for real-world assets including real estate, funds and commodities.",ms:[{n:"Asset wrapper",d:"Legal & smart contract link",t:"core"},{n:"Token minter",d:"ERC-20/1400 token minting",t:"core"},{n:"Cap table",d:"Investor register & cap table",t:"core"},{n:"Lifecycle mgmt",d:"Coupon, redemption, maturity",t:"core"},{n:"Investor portal",d:"Subscription & redemption",t:"core"}]},
+  OrderBook:{desc:"Central limit order book with real-time depth and trade history.",ms:[{n:"Depth aggregator",d:"Bid/ask depth aggregation",t:"core"},{n:"Trade feed",d:"Real-time trade streaming",t:"core"},{n:"VWAP service",d:"VWAP calculation",t:"analytics"}]},
+  PriceEngine:{desc:"Real-time and reference pricing across all supported assets.",ms:[{n:"Market data feed",d:"Exchange price ingestion",t:"core"},{n:"TWAP service",d:"Time-weighted avg price",t:"core"},{n:"Price normalizer",d:"Cross-source normalization",t:"core"}]},
+  AssetIssuance:{desc:"Token lifecycle management including issuance, corporate actions and redemption.",ms:[{n:"Issuance workflow",d:"Token creation approval flow",t:"core"},{n:"Corporate actions",d:"Dividend, split, merger mgmt",t:"core"},{n:"Redemption engine",d:"Token buyback & burn",t:"core"}]},
+  LiquidityMgmt:{desc:"Liquidity pool management, depth monitoring and provider integration.",ms:[{n:"Pool manager",d:"Liquidity pool balancing",t:"core"},{n:"Provider connector",d:"LP API integrations",t:"core"},{n:"Depth monitor",d:"Real-time depth alerts",t:"ops"}]},
+  Compliance:{desc:"Rule-based compliance engine enforcing regulatory requirements across all products.",ms:[{n:"Rule engine",d:"Configurable compliance rules",t:"core"},{n:"Transaction screening",d:"Real-time tx screening",t:"core"},{n:"Limit enforcer",d:"Regulatory limit checks",t:"core"},{n:"Exemption mgmt",d:"Whitelist & exemptions",t:"ops"},{n:"Reporting adapter",d:"Regulator report formatting",t:"compliance"}]},
+  Fraud:{desc:"AI-driven fraud detection and prevention across payments, onboarding and trading.",ms:[{n:"ML scoring engine",d:"Real-time fraud scoring",t:"core"},{n:"Rule engine",d:"Velocity & pattern rules",t:"core"},{n:"Device fingerprint",d:"Device risk profiling",t:"core"},{n:"Alert manager",d:"Fraud case alerting",t:"ops"},{n:"Model registry",d:"ML model versioning",t:"ml"}]},
+  AML:{desc:"Anti-money laundering transaction monitoring and suspicious activity detection.",ms:[{n:"Tx monitor",d:"Ongoing tx surveillance",t:"core"},{n:"Typology engine",d:"AML pattern detection",t:"core"},{n:"SAR generator",d:"Suspicious activity reports",t:"compliance"},{n:"Case workflow",d:"AML investigation mgmt",t:"ops"}]},
+  Sanctions:{desc:"Real-time sanctions and PEP screening against OFAC, UN and local lists.",ms:[{n:"List manager",d:"Sanctions list ingestion",t:"core"},{n:"Screen engine",d:"Name & entity matching",t:"core"},{n:"Alert handler",d:"Match review workflow",t:"ops"},{n:"List updater",d:"Auto list refresh",t:"ops"}]},
+  RiskEngine:{desc:"Enterprise risk management covering credit, market and operational risk.",ms:[{n:"Limit manager",d:"Counterparty limit config",t:"core"},{n:"Exposure calculator",d:"Real-time exposure calc",t:"core"},{n:"Breach alerting",d:"Limit breach notifications",t:"core"},{n:"Stress tester",d:"Scenario analysis engine",t:"advanced"}]},
+  AuditTrail:{desc:"Immutable, tamper-evident audit log for all system events and user actions.",ms:[{n:"Event ingestion",d:"System event capture",t:"core"},{n:"Immutable store",d:"Append-only log storage",t:"core"},{n:"Audit query",d:"Audit search & export",t:"ops"},{n:"Integrity checker",d:"Hash chain verification",t:"security"}]},
+  Reporting:{desc:"Business intelligence and analytics platform for operational and executive reporting.",ms:[{n:"Report builder",d:"Ad-hoc report creation",t:"core"},{n:"Scheduler",d:"Automated report delivery",t:"core"},{n:"Aggregation engine",d:"Data aggregation & rollup",t:"core"},{n:"Export service",d:"PDF / XLSX / API export",t:"core"}]},
+  Notifications:{desc:"Multi-channel notification service for push, email, SMS and webhook delivery.",ms:[{n:"Push service",d:"Mobile push notifications",t:"core"},{n:"Email service",d:"Transactional email dispatch",t:"core"},{n:"SMS service",d:"SMS OTP & alerts",t:"core"},{n:"Webhook engine",d:"Outbound webhook delivery",t:"core"},{n:"Preference mgmt",d:"User notification prefs",t:"core"}]},
+  RegulatoryReporting:{desc:"Automated regulatory report generation including STRs, CTRs and cross-border filings.",ms:[{n:"STR generator",d:"Suspicious tx report filing",t:"compliance"},{n:"CTR generator",d:"Cash tx report filing",t:"compliance"},{n:"FATF reporting",d:"Travel rule compliance",t:"compliance"},{n:"Submission engine",d:"Regulator portal submission",t:"compliance"}]},
+  DataPipeline:{desc:"Real-time and batch data pipeline for ETL, streaming and analytics.",ms:[{n:"Ingestion service",d:"Data source connectors",t:"core"},{n:"Stream processor",d:"Kafka / event streaming",t:"core"},{n:"Batch ETL",d:"Nightly batch transforms",t:"core"},{n:"Data catalog",d:"Schema & lineage registry",t:"ops"}]},
+  Dashboard:{desc:"Executive and operational dashboard service with real-time KPIs and drill-downs.",ms:[{n:"Widget engine",d:"Configurable dashboard widgets",t:"core"},{n:"KPI service",d:"Real-time KPI calculation",t:"core"},{n:"Drill-down service",d:"Interactive data exploration",t:"core"}]}
+};
+
+const PRODUCT_SVCS = {
+  prime:["IAM","KYC","MFA","SessionMgmt","RoleAccess","Wallet","Ledger","AssetRegistry","BalanceMgmt","TxHistory","Payments","Settlement","PaymentRouter","ReconcileEngine","Disbursement","Banking","FX","FiatOnRamp","FiatOffRamp","VirtualAccounts","SWIFT","Blockchain","Custody","Compliance","Fraud","AML","Sanctions","RiskEngine","AuditTrail","Reporting","Notifications","RegulatoryReporting","DataPipeline","Dashboard"],
+  bridge:["IAM","KYC","MFA","SessionMgmt","RoleAccess","Wallet","Ledger","AssetRegistry","BalanceMgmt","TxHistory","Settlement","Blockchain","Custody","SmartContract","NodeMgmt","GasMgmt","WalletInfra","Brokerage","OrderBook","PriceEngine","LiquidityMgmt","Compliance","Fraud","AML","Sanctions","RiskEngine","AuditTrail","Reporting","Notifications","DataPipeline","Dashboard"],
+  infinity:["IAM","KYC","MFA","SessionMgmt","RoleAccess","Wallet","Ledger","AssetRegistry","BalanceMgmt","TxHistory","Payments","Settlement","PaymentRouter","ReconcileEngine","Disbursement","Collections","Banking","FX","FiatOnRamp","FiatOffRamp","VirtualAccounts","SWIFT","Blockchain","Custody","SmartContract","NodeMgmt","GasMgmt","WalletInfra","Brokerage","Tokenization","OrderBook","PriceEngine","AssetIssuance","LiquidityMgmt","Compliance","Fraud","AML","Sanctions","RiskEngine","AuditTrail","Reporting","Notifications","RegulatoryReporting","DataPipeline","Dashboard"],
+  pay:["IAM","KYC","MFA","SessionMgmt","RoleAccess","Wallet","Ledger","AssetRegistry","BalanceMgmt","TxHistory","Payments","Settlement","PaymentRouter","ReconcileEngine","Disbursement","Collections","Banking","FX","FiatOnRamp","FiatOffRamp","VirtualAccounts","SWIFT","Blockchain","Custody","Compliance","Fraud","AML","Sanctions","RiskEngine","AuditTrail","Reporting","Notifications","RegulatoryReporting","DataPipeline","Dashboard"]
+};
+
+const ALL_SVCS = ["IAM","KYC","MFA","SessionMgmt","RoleAccess","Wallet","Ledger","AssetRegistry","BalanceMgmt","TxHistory","Payments","Settlement","PaymentRouter","ReconcileEngine","Disbursement","Collections","Banking","FX","FiatOnRamp","FiatOffRamp","VirtualAccounts","SWIFT","Blockchain","Custody","SmartContract","NodeMgmt","GasMgmt","WalletInfra","Brokerage","Tokenization","OrderBook","PriceEngine","AssetIssuance","LiquidityMgmt","Compliance","Fraud","AML","Sanctions","RiskEngine","AuditTrail","Reporting","Notifications","RegulatoryReporting","DataPipeline","Dashboard"];
+
+const PROD_META = {
+  all:{title:"All products",desc:"Complete OWN Network — all services and microservices across every Fasset product.",icon:"ti-layout-grid"},
+  prime:{title:"Fasset Prime",desc:"OTC, treasury operations and fiat on/off-ramp — powered by OWN Network.",icon:"ti-building-bank"},
+  bridge:{title:"Fasset Bridge",desc:"Digital asset brokerage, trading and liquidity access — powered by OWN Network.",icon:"ti-trending-up"},
+  infinity:{title:"Fasset Infinity",desc:"Tokenization-as-a-Service, digital asset issuance, payments, settlements and investor services — powered by OWN Network.",icon:"ti-coin"},
+  pay:{title:"Fasset Pay",desc:"Payments, collections, disbursements and settlement — powered by OWN Network.",icon:"ti-credit-card"}
+};
+
+function selectProduct(prod) {
+  const d = PROD_META[prod];
+  document.querySelectorAll('.prod-card').forEach(c => c.classList.toggle('selected', c.dataset.prod === prod));
+  document.getElementById('det-title').textContent = d.title;
+  document.getElementById('det-desc').textContent = d.desc;
+  const di = document.getElementById('detail-icon');
+  di.className = 'ti ' + d.icon + ' di';
+  document.getElementById('detail-panel').classList.add('active');
+  document.getElementById('content-area').style.display = 'block';
+  const svcs = prod === 'all' ? ALL_SVCS : PRODUCT_SVCS[prod];
+  document.querySelectorAll('.svc-card').forEach(c => {
+    const on = svcs.includes(c.dataset.svc);
+    c.classList.toggle('on', on);
+    c.classList.toggle('dim', !on);
+  });
+}
+
+document.getElementById('prod-row').addEventListener('click', e => {
+  const c = e.target.closest('.prod-card');
+  if (c) selectProduct(c.dataset.prod);
+});
+
+document.getElementById('content-area').addEventListener('click', e => {
+  const card = e.target.closest('.svc-card');
+  if (!card || card.classList.contains('dim')) return;
+  const svc = card.dataset.svc;
+  const data = MICROSERVICES[svc];
+  if (!data) return;
+  const sn = card.querySelector('.sn').textContent;
+  document.getElementById('drawer-title').textContent = sn;
+  document.getElementById('drawer-sub').textContent = SUBS[svc] || '';
+  document.getElementById('drawer-desc').textContent = data.desc;
+  const iconEl = document.getElementById('drawer-icon');
+  iconEl.className = 'ti ' + (ICONS[svc] || 'ti-circle') + ' si';
+  const grid = document.getElementById('ms-grid');
+  grid.innerHTML = '';
+  data.ms.forEach(m => {
+    const el = document.createElement('div');
+    el.className = 'ms-card';
+    el.innerHTML = `<p class="ms-name"><i class="ti ti-circle-dot"></i>${m.n}</p><p class="ms-desc">${m.d}</p><span class="ms-tag ${m.t}">${m.t.toUpperCase()}</span>`;
+    grid.appendChild(el);
+  });
+  document.getElementById('drawer-backdrop').classList.add('open');
+});
+
+document.getElementById('drawer-close').addEventListener('click', () => document.getElementById('drawer-backdrop').classList.remove('open'));
+document.getElementById('drawer-backdrop').addEventListener('click', e => { if (e.target.id === 'drawer-backdrop') document.getElementById('drawer-backdrop').classList.remove('open'); });
+</script>
+</body>
+</html>
